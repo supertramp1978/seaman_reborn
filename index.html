@@ -177,8 +177,9 @@
         background: rgba(0,0,0,0.92);
         display: flex; align-items: center; justify-content: center;
         opacity: 0; transition: opacity 0.5s;
+        pointer-events: none; /* display:flex が hidden 属性の display:none を上書きするため */
       }
-      #intro-screen.visible  { opacity: 1; }
+      #intro-screen.visible  { opacity: 1; pointer-events: auto; }
       #intro-screen.fade-out { opacity: 0; pointer-events: none; }
       .intro-content {
         max-width: 520px; width: 90%;
@@ -205,8 +206,9 @@
         background: rgba(0,0,0,0.92);
         display: flex; align-items: center; justify-content: center;
         opacity: 0; transition: opacity 0.5s;
+        pointer-events: none; /* display:flex が hidden 属性の display:none を上書きするため */
       }
-      #resume-screen.visible  { opacity: 1; }
+      #resume-screen.visible  { opacity: 1; pointer-events: auto; }
       #resume-screen.fade-out { opacity: 0; pointer-events: none; }
       .resume-content {
         max-width: 480px; width: 90%;

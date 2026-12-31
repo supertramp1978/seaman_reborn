@@ -37,3 +37,6 @@ assets/audio/narration_title.wav
 
 # ログファイルを無視
 *.log
+dev-tool.log.md
+site-available.txt
+ec2.log
