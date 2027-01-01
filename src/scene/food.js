@@ -28,16 +28,26 @@ export function spawnFood() {
   _active.push({ mesh, vy: 0 });
 }
 
+export function getActiveFoods() {
+  return _active;
+}
+
+export function removeFood(index) {
+  const item = _active[index];
+  if (!item) return;
+  _scene.remove(item.mesh);
+  item.mesh.geometry.dispose();
+  item.mesh.material.dispose();
+  _active.splice(index, 1);
+}
+
 export function updateFood(dt) {
   for (let i = _active.length - 1; i >= 0; i--) {
     const item = _active[i];
     item.vy += GRAVITY * dt;
     item.mesh.position.y -= item.vy * dt;
     if (item.mesh.position.y <= FLOOR_Y) {
-      _scene.remove(item.mesh);
-      item.mesh.geometry.dispose();
-      item.mesh.material.dispose();
-      _active.splice(i, 1);
+      removeFood(i);
     }
   }
 }

@@ -21,6 +21,7 @@ import { initStaticVoice, triggerVoiceEvent, checkKeywordAndTrigger } from "./au
 import { initStatusPanel, renderStatus } from "./ui/status-panel.js";
 import { se } from "./audio/se.js";
 import { initFood, spawnFood, updateFood } from "./scene/food.js";
+import { updateFoodBite } from "./scene/food-bite.js";
 
 window.chatStore = chatStore;
 
@@ -108,10 +109,11 @@ async function main() {
       startRenderLoop((now) => {
         const dt = lastTime > 0 ? (now - lastTime) / 1000 : 0;
         lastTime = now;
-        updateSwimming(getModel(), now / 1000, chatStore.getVoiceState());
+        updateSwimming(getModel(), now / 1000, chatStore.getVoiceState(), dt);
         updateBubbles(dt, now / 1000);
         updateLipSync(getMouthMorph(), dt);
         updateFood(dt);
+        updateFoodBite(dt);
       });
     } catch (e3d) {
       console.error("[main] WebGL init failed:", e3d.message);
